@@ -1,0 +1,67 @@
+"#include <iostream>
+#include <vector>
+#include <algorithm>
+#include<string>
+#include<set>
+#include<numeric>
+using namespace std;
+using ll = long long;
+int main() {
+        ios_base::sync_with_stdio(false);
+        cin.tie(NULL);
+        int t;
+        cin >> t;
+        while (t--) {
+                int n;
+                cin >> n;
+                vector<int> cows(n);
+                vector<int> num(n+1, 0);
+                for (int i = 0; i < n; i++) {
+                        cin >> cows[i];
+                }
+                sort(cows.begin(), cows.end());
+                int m = cows[cows.size() - 1];
+                for (int i = 0; i < n; i++) {
+                        num[cows[i]]++;
+                }
+                int ans = 0;
+                for (int i = 0; i < m; i++) {
+                        if (num[i] >= 2) ans++;
+                }
+                cout << 2 * ans + 1 << ""\n"";
+        }
+}"
+"#include <iostream>
+#include <vector>
+#include <algorithm>
+#include<string>
+#include<set>
+#include<numeric>
+using namespace std;
+using ll = long long;
+int main() {
+        ios_base::sync_with_stdio(false);
+        cin.tie(NULL);
+        int n, m;
+        cin >> n >> m;
+        vector<set<int>> table(n);
+        for (int i = 1; i <= n; i++) {
+                string in;
+                cin >> in;
+                for (int j = 1; j <= in.length(); j++) {
+                        if (in[j-1] == 'W') table[j-1].insert(i);
+                        else if (in[j-1] == 'L') table[i-1].insert(j);
+                }
+        }
+        while (m--) {
+                int a, b;
+                int num=0;
+                cin >> a >> b;
+                for (int i : table[a-1]) {
+                        if (table[b-1].find(i) != table[b-1].end()) {
+                                num++;
+                        }
+                }
+                cout << num * (2 * n - num)<<""\n"";
+        }
+}"
