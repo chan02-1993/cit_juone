@@ -4,3 +4,4 @@
 20261118 2024 US Open
 20261125 2025 January
 20261202 2026 Second Contest
+20261216 2026 Third Contest
